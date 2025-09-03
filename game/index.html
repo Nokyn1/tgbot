@@ -1,0 +1,31 @@
+// game/game.js
+function getQuery() {
+  const q = Object.fromEntries(new URLSearchParams(location.search).entries());
+  q.uid = parseInt(q.uid); q.chat_id = parseInt(q.chat_id); q.message_id = parseInt(q.message_id);
+  return q;
+}
+
+const q = getQuery();
+
+let score = 0;
+let gameOver = false;
+
+// ...инициализация Phaser сцены, игрок, платформы, гравитация...
+// по ходу игры увеличиваешь score
+
+function endGame() {
+  if (gameOver) return;
+  gameOver = true;
+
+  fetch("/api/score", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      uid: q.uid, chat_id: q.chat_id, message_id: q.message_id, sig: q.sig, score: score
+    })
+  }).then(()=> {
+    // опционально показать "Очки отправлены!"
+  }).catch(()=> {
+    // показать "Ошибка отправки очков"
+  });
+}
