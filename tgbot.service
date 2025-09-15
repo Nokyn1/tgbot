@@ -1,0 +1,15 @@
+[Unit]
+Description=Telegram Bot
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/tgbot
+Environment=PATH=/opt/tgbot/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/opt/tgbot/venv/bin/python /opt/tgbot/main.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
